@@ -1,5 +1,23 @@
 # Life Lesson Zero
 
+## Open in a web browser
+
+**[Open Life Lesson Zero in the private web preview](https://1b8d7e95bdac8191b511568a7ba22400--3000--preview.chatgpt.site/)**
+
+The preview requires the project owner's ChatGPT account and an available Cloud workspace. There is no public deployment yet.
+
+To run your own copy entirely in a browser, [open this repository in GitHub Codespaces](https://codespaces.new/MaryamNisar/lesson0). Create a codespace on `master`, then run the following in its terminal with Node.js 24 and npm installed.
+
+```sh
+npm ci
+npm run build
+npm start
+```
+
+When the terminal shows **Library ready**, open the **Ports** tab and select **Open in Browser** for port **3000**. If the port is missing, select **Forward a Port** and enter `3000`. Keep the terminal running while you browse. GitHub account limits and Codespaces charges may apply.
+
+Prefer to run it on your computer? [Follow the local setup steps](#run-locally).
+
 ## Hybrid mobile apps
 
 See [Android and iOS setup](mobile/README.md) for the offline Capacitor reader. Use `npm run mobile:sync` after installing dependencies. The website setup below remains independent.
@@ -10,13 +28,15 @@ The connected repository MaryamNisar/lesson0 was empty when inspected with GitHu
 
 ## Run locally
 
-Use Node.js 24 LTS with npm. In the unzipped project directory, run
+Install [Node.js 24 LTS](https://nodejs.org/) with npm. [Download the project ZIP](https://github.com/MaryamNisar/lesson0/archive/refs/heads/master.zip), extract it, and open a terminal in the folder containing `package.json`. Run
 
     npm ci
     npm run build
     npm start
 
-Visit http://localhost:3000. The start command reads Vite's production manifest, so build before the first launch and after frontend changes. Use a Node server with a persistent writable volume. A static file host such as GitHub Pages cannot run the API.
+When you see **Library ready**, [open Life Lesson Zero at http://localhost:3000](http://localhost:3000) on that computer. Keep the terminal open. Press `Ctrl+C` to stop the server.
+
+The start command reads Vite's production manifest, so build before the first launch and after frontend changes. Use a Node server with a persistent writable volume. A static file host such as GitHub Pages cannot run the API.
 
 For a local administrative session, stop the server, then run the following in Bash. Keep the generated key private.
 
