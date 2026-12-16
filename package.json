@@ -1,0 +1,51 @@
+{
+  "name": "lesson0",
+  "version": "1.0.0",
+  "description": "Life Lesson Zero \u2014 an interactive library of sourced quotations",
+  "scripts": {
+    "test": "tsx --test tests/*.test.ts",
+    "build": "tsc --noEmit && vite build",
+    "start": "tsx server.ts",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MaryamNisar/lesson0.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/MaryamNisar/lesson0/issues"
+  },
+  "homepage": "https://github.com/MaryamNisar/lesson0#readme",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "express": "^5.3.0",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.93.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "tsx": "^4.23.16"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}
