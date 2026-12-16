@@ -1,0 +1,60 @@
+body {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    calc(85px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+}
+header nav,
+header .actions .mobile,
+header .actions .btn,
+header .actions i,
+footer.wrap {
+  display: none;
+}
+header .actions {
+  display: flex;
+  gap: 16px;
+}
+header .actions button {
+  min-height: 44px;
+}
+nav.dock {
+  display: flex;
+  position: fixed;
+  z-index: 9;
+  inset: auto 0 0;
+  background: var(--paper);
+  border-top: 1px solid var(--border);
+  gap: 0;
+  padding: 6px env(safe-area-inset-right)
+    calc(6px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  box-shadow: 0 -5px 25px #12332609;
+}
+.dock a {
+  flex: 1;
+  padding: 6px 0;
+  flex-direction: column;
+  gap: 4px;
+  font-size: clamp(10px, 2.85vw, 13px);
+  font-weight: 600;
+  color: var(--body);
+}
+.dock a[aria-current] {
+  color: var(--green);
+}
+.dock a[aria-current] svg {
+  stroke-width: 2.3;
+  background: #c79b4326;
+  box-shadow: 0 0 0 5px #c79b4326;
+  border-radius: 8px;
+}
+.toast {
+  bottom: calc(90px + env(safe-area-inset-bottom));
+}
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+.tools button {
+  min-height: 42px;
+  min-width: 42px;
+}

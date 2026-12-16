@@ -3,3 +3,6 @@ dist
 *.sqlite*
 .env*
 coverage
+
+mobile-dist/
+mobile/catalog.json

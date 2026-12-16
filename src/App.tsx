@@ -1,3 +1,4 @@
+import { mobile, navigate } from "./platform.ts";
 import React, {
   useEffect,
   useState,
@@ -114,7 +115,7 @@ function Header({ path }: { path: string }) {
                     aria-expanded={menu === "cats"}
                     onClick={() =>
                       innerWidth < 960
-                        ? location.assign(url)
+                        ? navigate(url)
                         : setMenu(menu === "cats" ? "" : "cats")
                     }
                   >
@@ -146,10 +147,7 @@ function Header({ path }: { path: string }) {
               )}
             </div>
           ))}
-          <button
-            className="mobile"
-            onClick={() => location.assign(route(random()))}
-          >
+          <button className="mobile" onClick={() => navigate(route(random()))}>
             <Shuffle /> Random Wisdom
           </button>
         </nav>
@@ -179,7 +177,7 @@ function Header({ path }: { path: string }) {
           <i />
           <button
             className="btn primary"
-            onClick={() => location.assign(route(random()))}
+            onClick={() => navigate(route(random()))}
           >
             <Shuffle size={18} />
             Random Wisdom
@@ -790,7 +788,7 @@ function Lesson({ q, today }: { q: Quote; today: Quote }) {
         <a href="/wisdom">
           <ArrowLeft /> Explore Wisdom
         </a>
-        <button onClick={() => location.assign(route(random()))}>
+        <button onClick={() => navigate(route(random()))}>
           <Shuffle />
           Random
         </button>
@@ -929,8 +927,9 @@ function MyLibrary({ today }: { today: Quote }) {
     <>
       <h1>My Library</h1>
       <p>
-        Your library is linked to this browser. Clearing cookies will remove
-        your access.
+        {mobile
+          ? "Saved on this device. Removing the app or clearing its data can erase your library."
+          : "Your library is linked to this browser. Clearing cookies will remove your access."}
       </p>
       <div className="row tabs">
         {["Favorites", "Collections", "Journal", "History"].map((s) => (
@@ -1053,6 +1052,8 @@ function shareImage(q: Quote, name: string) {
   ctx.fillStyle = "#eaca89";
   ctx.font = "italic 42px Georgia";
   ctx.fillText(name, 540, h - 190, 850);
+  if (mobile)
+    return mobile.share("“" + q.body + "” — " + name, canvas.toDataURL());
   const a = document.createElement("a");
   a.href = canvas.toDataURL();
   a.download = "life-lesson-zero.png";
@@ -1102,6 +1103,16 @@ function Dialog({
               <button
                 className="btn"
                 onClick={async () => {
+                  if (mobile) {
+                    try {
+                      await mobile.share(
+                        "“" + q.body + "” — " + author(q).name,
+                      );
+                    } catch {
+                      notify("Sharing canceled or unavailable.");
+                    }
+                    return;
+                  }
                   const url = location.origin + route(q);
                   try {
                     await navigator.clipboard.writeText(url);
@@ -1111,14 +1122,28 @@ function Dialog({
                   }
                 }}
               >
-                <Copy /> Copy link
+                {mobile ? (
+                  <>
+                    <Share2 /> Share quote
+                  </>
+                ) : (
+                  <>
+                    <Copy /> Copy link
+                  </>
+                )}
               </button>
               <button
                 className="btn primary"
-                onClick={() => shareImage(q, author(q).name)}
+                onClick={async () => {
+                  try {
+                    await shareImage(q, author(q).name);
+                  } catch {
+                    notify("Image sharing canceled or unavailable.");
+                  }
+                }}
               >
                 <Download />
-                Save image
+                {mobile ? "Share image" : "Save image"}
               </button>
             </div>
           </>
@@ -1199,7 +1224,7 @@ export function App({
       <Lesson q={d.quotations.find((q) => q.id === id)!} today={today} />
     ) : path === "/library" ? (
       <MyLibrary today={today} />
-    ) : path === "/admin" ? (
+    ) : path === "/admin" && !mobile ? (
       <Admin d={d} update={update} />
     ) : (
       <>

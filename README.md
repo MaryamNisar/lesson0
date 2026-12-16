@@ -1,5 +1,9 @@
 # Life Lesson Zero
 
+## Hybrid mobile apps
+
+See [Android and iOS setup](mobile/README.md) for the offline Capacitor reader. Use `npm run mobile:sync` after installing dependencies. The website setup below remains independent.
+
 ## Implementation report
 
 The connected repository MaryamNisar/lesson0 was empty when inspected with GitHub and Git. The clone had no branches, commits, application files, database or existing admin interface to migrate. This first implementation uses that clone. The archive contains source and public assets, with no credentials, reader data, build artifacts or installed packages.

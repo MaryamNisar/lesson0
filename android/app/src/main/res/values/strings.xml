@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Life Lesson Zero</string>
+    <string name="title_activity_main">Life Lesson Zero</string>
+    <string name="package_name">com.lifelessonzero.app</string>
+    <string name="custom_url_scheme">com.lifelessonzero.app</string>
+</resources>
