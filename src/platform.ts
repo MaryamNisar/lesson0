@@ -11,5 +11,16 @@ export function installMobile(platform: MobilePlatform) {
 }
 export function navigate(url: string) {
   if (mobile) mobile.navigate(url);
-  else location.assign(url);
+  else location.assign(publicUrl(url));
+}
+
+export let pagesBase = "";
+export function usePages(base: string) {
+  pagesBase = base;
+}
+export function publicUrl(url: string) {
+  if (!pagesBase || !url.startsWith("/")) return url;
+  const path = url.split(/[?#]/, 1)[0];
+  const directory = path !== "/" && !path.includes(".");
+  return pagesBase + (directory ? url.replace(path, path + "/") : url);
 }

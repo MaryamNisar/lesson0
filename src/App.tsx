@@ -1,4 +1,4 @@
-import { mobile, navigate } from "./platform.ts";
+import { mobile, navigate, pagesBase, publicUrl } from "./platform.ts";
 import React, {
   useEffect,
   useState,
@@ -99,8 +99,8 @@ function Header({ path }: { path: string }) {
   return (
     <header>
       <div className="wrap bar">
-        <a href="/" className="brand">
-          <img src="/mark.svg" alt="" />
+        <a href={publicUrl("/")} className="brand">
+          <img src={publicUrl("/mark.svg")} alt="" />
           Life Lesson Zero
         </a>
         <nav className={menu === "mobile" ? "visibleNav" : ""}>
@@ -124,11 +124,11 @@ function Header({ path }: { path: string }) {
                   </button>
                   {menu === "cats" && (
                     <div className="drop">
-                      <a href={url}>
+                      <a href={publicUrl(url)}>
                         All categories <ArrowRight size={16} />
                       </a>
                       {d.categories.map((c) => (
-                        <a key={c.id} href={url + "/" + c.id}>
+                        <a key={c.id} href={publicUrl(url + "/" + c.id)}>
                           {c.name}
                         </a>
                       ))}
@@ -137,7 +137,7 @@ function Header({ path }: { path: string }) {
                 </>
               ) : (
                 <a
-                  href={url}
+                  href={publicUrl(url)}
                   className={
                     path === url || path.startsWith(url + "/") ? "active" : ""
                   }
@@ -243,7 +243,7 @@ function HeroArt() {
         <img
           width="1536"
           height="1024"
-          src="/books.webp"
+          src={publicUrl("/books.webp")}
           fetchPriority="high"
           alt="An open book and a golden armillary sphere among olive branches"
         />
@@ -269,7 +269,7 @@ function HeroArt() {
           >
             <X size={18} />
           </button>
-          <a href={route(open)}>
+          <a href={publicUrl(route(open))}>
             “{open.body}”
             <small>
               {author(open).name} <ArrowUpRight size={16} />
@@ -329,7 +329,7 @@ function QuoteTools({ q, full = false }: { q: Quote; full?: boolean }) {
 function By({ q }: { q: Quote }) {
   const { author } = useSite();
   return (
-    <a className="by" href={"/authors/" + q.author}>
+    <a className="by" href={publicUrl("/authors/" + q.author)}>
       {author(q).name}
     </a>
   );
@@ -374,7 +374,7 @@ function Daily({ today }: { today: Quote }) {
           animate={{ opacity: 1 }}
           aria-live="polite"
         >
-          <a href={route(q)}>
+          <a href={publicUrl(route(q))}>
             <blockquote>“{q.body}”</blockquote>
           </a>
           <By q={q} />
@@ -388,7 +388,7 @@ function Daily({ today }: { today: Quote }) {
         </button>
       </div>
       <div className="center">
-        <a href={route(q)}>
+        <a href={publicUrl(route(q))}>
           Read lesson <ArrowRight size={17} />
         </a>
         <button onClick={() => set(random(q.id))}>
@@ -430,11 +430,11 @@ function Home({ today }: { today: Quote }) {
             lessons from great minds across generations.
           </p>
           <div className="heroBtns">
-            <a href="/wisdom" className="btn primary">
+            <a href={publicUrl("/wisdom")} className="btn primary">
               <BookOpen />
               Explore Wisdom
             </a>
-            <a href={route(today)} className="btn">
+            <a href={publicUrl(route(today))} className="btn">
               <Sun />
               Today’s Lesson
             </a>
@@ -446,7 +446,7 @@ function Home({ today }: { today: Quote }) {
       <section className="blockSpace">
         <div className="line">
           <h2>Explore by category</h2>
-          <a href="/categories">
+          <a href={publicUrl("/categories")}>
             All categories <ArrowRight />
           </a>
         </div>
@@ -480,7 +480,7 @@ function Home({ today }: { today: Quote }) {
               ],
             ] as const
           ).map(([Icon, name, body, url]) => (
-            <a key={name} href={url} className="card">
+            <a key={name} href={publicUrl(url)} className="card">
               <strong>
                 <Icon />
                 {name}
@@ -499,13 +499,13 @@ function Categories({ items }: { items: Category[] }) {
       {items.map((c) => (
         <motion.a
           key={c.id}
-          href={"/categories/" + c.id}
+          href={publicUrl("/categories/" + c.id)}
           className="tile"
           whileInView={{ y: 0 }}
           viewport={{ once: true }}
           initial={{ y: 8 }}
         >
-          <img src={c.art} loading="lazy" alt="" />
+          <img src={publicUrl(c.art)} loading="lazy" alt="" />
           <h3>
             {c.name}
             <ArrowUpRight />
@@ -526,7 +526,7 @@ function Cards({ items }: { items: Quote[] }) {
           onPointerMove={tilt}
           onPointerLeave={reset}
         >
-          <a href={route(q)}>“{q.body}”</a>
+          <a href={publicUrl(route(q))}>“{q.body}”</a>
           <div className="line">
             <By q={q} />
             <QuoteTools q={q} />
@@ -540,7 +540,7 @@ function Cards({ items }: { items: Quote[] }) {
 }
 function Portrait({ a }: { a: Author }) {
   return a.portrait ? (
-    <img className="portrait" src={a.portrait} alt={a.name} />
+    <img className="portrait" src={publicUrl(a.portrait)} alt={a.name} />
   ) : (
     <span className="portrait">
       {a.name
@@ -554,7 +554,7 @@ function People({ items }: { items: Author[] }) {
   return (
     <div className="people">
       {items.map((a) => (
-        <a key={a.id} href={"/authors/" + a.id}>
+        <a key={a.id} href={publicUrl("/authors/" + a.id)}>
           <Portrait a={a} />
           <div>
             {a.name}
@@ -569,7 +569,7 @@ function Tags({ items }: { items: Category[] }) {
   return (
     <div className="row">
       {items.map((c) => (
-        <a key={c.id} className="pill" href={"/categories/" + c.id}>
+        <a key={c.id} className="pill" href={publicUrl("/categories/" + c.id)}>
           {c.name}
         </a>
       ))}
@@ -609,9 +609,9 @@ function Browse({ c }: { c?: Category }) {
       {c ? (
         <>
           <div className="banner">
-            <img src={c.art} alt="" />
+            <img src={publicUrl(c.art)} alt="" />
             <div>
-              <a href="/categories">
+              <a href={publicUrl("/categories")}>
                 <ArrowLeft size={16} /> All categories
               </a>
               <h1>{c.name}</h1>
@@ -621,7 +621,7 @@ function Browse({ c }: { c?: Category }) {
           {featured && (
             <div className="feature">
               <div className="over">Featured wisdom</div>
-              <a href={route(featured)}>“{featured.body}”</a>
+              <a href={publicUrl(route(featured))}>“{featured.body}”</a>
               <By q={featured} />
             </div>
           )}
@@ -629,7 +629,7 @@ function Browse({ c }: { c?: Category }) {
       ) : (
         <>
           <h1>Explore Wisdom</h1>
-          <a href="/categories">
+          <a href={publicUrl("/categories")}>
             Browse categories <ArrowRight />
           </a>
         </>
@@ -741,7 +741,7 @@ function Profile({ a }: { a: Author }) {
     items = d.quotations.filter((q) => q.author === a.id);
   return (
     <>
-      <a href="/authors">
+      <a href={publicUrl("/authors")}>
         <ArrowLeft /> Great Minds
       </a>
       <div className="profile">
@@ -752,7 +752,7 @@ function Profile({ a }: { a: Author }) {
             {a.period} · {a.country} · {a.profession}
           </b>
           <p>{a.bio}</p>
-          <a href={a.reference}>
+          <a href={publicUrl(a.reference)}>
             Biography and references <ArrowUpRight />
           </a>
         </div>
@@ -767,7 +767,7 @@ function Profile({ a }: { a: Author }) {
       <h3>Sources</h3>
       {[...new Set(items.map((q) => q.source))].map((s) => (
         <div key={s}>
-          <a href={items.find((q) => q.source === s)!.url}>
+          <a href={publicUrl(items.find((q) => q.source === s)!.url)}>
             {s} <ArrowUpRight size={16} />
           </a>
         </div>
@@ -785,7 +785,7 @@ function Lesson({ q, today }: { q: Quote; today: Quote }) {
   return (
     <div className="lesson">
       <div className="line">
-        <a href="/wisdom">
+        <a href={publicUrl("/wisdom")}>
           <ArrowLeft /> Explore Wisdom
         </a>
         <button onClick={() => navigate(route(random()))}>
@@ -799,7 +799,7 @@ function Lesson({ q, today }: { q: Quote; today: Quote }) {
           {q === today ? "Today’s Lesson" : "Life Lesson Zero"}
         </div>
         <h1>“{q.body}”</h1>
-        <a className="authorLink" href={"/authors/" + q.author}>
+        <a className="authorLink" href={publicUrl("/authors/" + q.author)}>
           <Portrait a={author(q)} />
           {author(q).name}
           <ArrowUpRight size={16} />
@@ -821,16 +821,16 @@ function Lesson({ q, today }: { q: Quote; today: Quote }) {
         Write a reflection
       </button>
       <p>
-        <a href={q.url}>
+        <a href={publicUrl(q.url)}>
           Source · {q.source}
           <ArrowUpRight size={16} />
         </a>
       </p>
       <div className="line">
-        <a href={route(d.quotations[(i + n - 1) % n])}>
+        <a href={publicUrl(route(d.quotations[(i + n - 1) % n]))}>
           <ChevronLeft /> Previous
         </a>
-        <a href={route(d.quotations[(i + 1) % n])}>
+        <a href={publicUrl(route(d.quotations[(i + 1) % n]))}>
           Next <ChevronRight />
         </a>
       </div>
@@ -927,9 +927,11 @@ function MyLibrary({ today }: { today: Quote }) {
     <>
       <h1>My Library</h1>
       <p>
-        {mobile
-          ? "Saved on this device. Removing the app or clearing its data can erase your library."
-          : "Your library is linked to this browser. Clearing cookies will remove your access."}
+        {pagesBase
+          ? "Saved in this browser only. Clearing site data removes your library."
+          : mobile
+            ? "Saved on this device. Removing the app or clearing its data can erase your library."
+            : "Your library is linked to this browser. Clearing cookies will remove your access."}
       </p>
       <div className="row tabs">
         {["Favorites", "Collections", "Journal", "History"].map((s) => (
@@ -949,7 +951,7 @@ function MyLibrary({ today }: { today: Quote }) {
           {l.reflections.map((r) => (
             <article key={r.id} className="feature">
               <div className="line">
-                <a href={"/wisdom/" + r.quotation}>
+                <a href={publicUrl("/wisdom/" + r.quotation)}>
                   {find(r.quotation)?.question}
                 </a>
                 <button
@@ -1005,7 +1007,7 @@ function SearchPanel() {
         {s.trim() ? (
           hits.length ? (
             hits.map(([href, name]) => (
-              <a key={href} href={href}>
+              <a key={href} href={publicUrl(href)}>
                 {name}
                 <ArrowUpRight />
               </a>
@@ -1014,7 +1016,7 @@ function SearchPanel() {
             "No results found."
           )
         ) : (
-          <a href="/wisdom">
+          <a href={publicUrl("/wisdom")}>
             Explore all wisdom <ArrowRight />
           </a>
         )}
@@ -1113,7 +1115,7 @@ function Dialog({
                     }
                     return;
                   }
-                  const url = location.origin + route(q);
+                  const url = location.origin + publicUrl(route(q));
                   try {
                     await navigator.clipboard.writeText(url);
                     notify("Link copied");
@@ -1229,7 +1231,7 @@ export function App({
     ) : (
       <>
         <h1>Page not found</h1>
-        <a href="/">Return home</a>
+        <a href={publicUrl("/")}>Return home</a>
       </>
     );
   return (
@@ -1256,21 +1258,23 @@ export function App({
           {content}
         </main>
         <footer className="wrap line">
-          <a href="/" className="brand">
-            <img src="/mark.svg" alt="" />
+          <a href={publicUrl("/")} className="brand">
+            <img src={publicUrl("/mark.svg")} alt="" />
             Life Lesson Zero
           </a>
           <div className="row">
             {handoff && (
               <>
-                <a href="/implementation.txt">Implementation report</a>
-                <a href="/life-lesson-zero.zip" download>
+                <a href={publicUrl("/implementation.txt")}>
+                  Implementation report
+                </a>
+                <a href={publicUrl("/life-lesson-zero.zip")} download>
                   Download source
                 </a>
               </>
             )}
-            <a href="/portrait-sources.txt">Portrait credits</a>
-            <a href="/admin">Admin</a>
+            <a href={publicUrl("/portrait-sources.txt")}>Portrait credits</a>
+            {!pagesBase && <a href={publicUrl("/admin")}>Admin</a>}
           </div>
         </footer>
         {modal && (
