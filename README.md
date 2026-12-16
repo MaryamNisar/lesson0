@@ -1,10 +1,14 @@
 # Life Lesson Zero
 
+**Live website** · [https://maryamnisar.github.io/lesson0/](https://maryamnisar.github.io/lesson0/)
+
+Life Lesson Zero is a digital library of sourced quotations, practical lessons and daily reflection questions.
+
 ## Open in a web browser
 
-**[Open Life Lesson Zero on GitHub Pages](https://maryamnisar.github.io/lesson0/)**
+[Explore Wisdom](https://maryamnisar.github.io/lesson0/wisdom/) · [Browse Categories](https://maryamnisar.github.io/lesson0/categories/) · [Discover Great Minds](https://maryamnisar.github.io/lesson0/authors/)
 
-Open the link on a phone or computer. No sign-in or installation is required. Favorites, collections, reading history and journal entries stay in this browser. Clearing site data removes them.
+Open any link above on a phone or computer. No sign-in or installation is required. Favorites, collections, reading history and journal entries stay in this browser. Clearing site data removes them.
 
 The public reader uses the bundled catalog. For the admin dashboard and SQLite database, run the full server using the instructions below.
 
